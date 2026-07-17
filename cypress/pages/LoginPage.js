@@ -25,11 +25,13 @@ class LoginPage {
     }
 
     verifyInvalidCredential() {
-        cy.contains('Invalid credentials').should('be.visible')
+        cy.get('.oxd-alert-content-text')
+            .should('contain.text', 'Invalid credentials')
     }
 
     verifyRequired() {
-        cy.contains('Required').should('be.visible')
+        cy.contains('Required')
+            .should('be.visible')
     }
 
 }

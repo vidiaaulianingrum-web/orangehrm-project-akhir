@@ -8,17 +8,14 @@ describe('OrangeHRM Login - POM + Intercept', () => {
 
         LoginPage.visit()
 
-        // Tunggu halaman login benar-benar tampil
         cy.url().should('include', '/auth/login')
         cy.get('input[name="username"]', { timeout: 10000 })
             .should('be.visible')
 
     })
 
-    // ==========================================
-    // TC01 - Login Valid
-    // ==========================================
-    it('TC01 - Login Valid', function () {
+    // TC_LOG_001 - Login dengan Username dan Password Valid
+    it('TC_LOG_001 - Login dengan Username dan Password Valid', function () {
 
         cy.intercept('POST', '**/auth/validate').as('loginAPI')
 
@@ -32,10 +29,8 @@ describe('OrangeHRM Login - POM + Intercept', () => {
 
     })
 
-    // ==========================================
-    // TC02 - Username Salah
-    // ==========================================
-    it('TC02 - Login Username Salah', function () {
+    // TC_LOG_002 - Login dengan Username Salah
+    it('TC_LOG_002 - Login dengan Username Salah', function () {
 
         cy.intercept('POST', '**/auth/validate').as('loginAPI')
 
@@ -45,15 +40,12 @@ describe('OrangeHRM Login - POM + Intercept', () => {
 
         cy.wait('@loginAPI')
 
-        cy.get('.oxd-alert-content-text', { timeout: 10000 })
-            .should('contain', 'Invalid credentials')
+        LoginPage.verifyInvalidCredential()
 
     })
 
-    // ==========================================
-    // TC03 - Password Salah
-    // ==========================================
-    it('TC03 - Login Password Salah', function () {
+    // TC_LOG_003 - Login dengan Password Salah
+    it('TC_LOG_003 - Login dengan Password Salah', function () {
 
         cy.intercept('POST', '**/auth/validate').as('loginAPI')
 
@@ -63,81 +55,62 @@ describe('OrangeHRM Login - POM + Intercept', () => {
 
         cy.wait('@loginAPI')
 
-        cy.get('.oxd-alert-content-text', { timeout: 10000 })
-            .should('contain', 'Invalid credentials')
+        LoginPage.verifyInvalidCredential()
 
     })
 
-    // ==========================================
-    // TC04 - Username Kosong
-    // ==========================================
-    it('TC04 - Username Kosong', function () {
+    // TC_LOG_004 - Login dengan Username Kosong
+    it('TC_LOG_004 - Login dengan Username Kosong', function () {
 
         LoginPage.inputPassword(this.data.validPassword)
         LoginPage.clickLogin()
 
-        cy.contains('Required', { timeout: 10000 })
-            .should('be.visible')
+        LoginPage.verifyRequired()
 
     })
 
-    // ==========================================
-    // TC05 - Password Kosong
-    // ==========================================
-    it('TC05 - Password Kosong', function () {
+    // TC_LOG_005 - Login dengan Password Kosong
+    it('TC_LOG_005 - Login dengan Password Kosong', function () {
 
-    LoginPage.inputUsername(this.data.validUsername)
+        LoginPage.inputUsername(this.data.validUsername)
+        LoginPage.clickLogin()
 
-    LoginPage.clickLogin()
-
-    cy.contains('Required', { timeout: 10000 })
-        .should('be.visible')
+        LoginPage.verifyRequired()
 
     })
 
-    // ==========================================
-    // TC06 - Username dan Password Kosong
-    // ==========================================
-    it('TC06 - Username dan Password Kosong', function () {
+    // TC_LOG_006 - Login dengan Username dan Password Kosong
+    it('TC_LOG_006 - Login dengan Username dan Password Kosong', function () {
 
-    LoginPage.clickLogin()
+        LoginPage.clickLogin()
 
-    cy.contains('Required', { timeout: 10000 })
-        .should('be.visible')
+        LoginPage.verifyRequired()
 
     })
 
-    // ==========================================
-    // TC07 - Username Berisi Spasi
-    // ==========================================
-    it('TC07 - Username Berisi Spasi', function () {
+    // TC_LOG_007 - Login dengan Username Berisi Spasi
+    it('TC_LOG_007 - Login dengan Username Berisi Spasi', function () {
 
-    LoginPage.inputUsername(this.data.space)
-    LoginPage.inputPassword(this.data.validPassword)
+        LoginPage.inputUsername(this.data.space)
+        LoginPage.inputPassword(this.data.validPassword)
+        LoginPage.clickLogin()
 
-    LoginPage.clickLogin()
-
-    cy.contains('Required', { timeout: 10000 })
-        .should('be.visible')
+        LoginPage.verifyRequired()
 
     })
 
-    // ==========================================
-    // TC08 - Login Username dan Password Salah
-    // ==========================================
-    it('TC08 - Login Username dan Password Salah', function () {
+    // TC_LOG_008 - Login dengan Username dan Password Salah
+    it('TC_LOG_008 - Login dengan Username dan Password Salah', function () {
 
-    cy.intercept('POST', '**/auth/validate').as('loginAPI')
+        cy.intercept('POST', '**/auth/validate').as('loginAPI')
 
-    LoginPage.inputUsername(this.data.invalidUsername)
-    LoginPage.inputPassword(this.data.invalidPassword)
+        LoginPage.inputUsername(this.data.invalidUsername)
+        LoginPage.inputPassword(this.data.invalidPassword)
+        LoginPage.clickLogin()
 
-    LoginPage.clickLogin()
+        cy.wait('@loginAPI')
 
-    cy.wait('@loginAPI')
-
-    cy.get('.oxd-alert-content-text', { timeout: 10000 })
-        .should('contain.text', 'Invalid credentials')
+        LoginPage.verifyInvalidCredential()
 
     })
 
